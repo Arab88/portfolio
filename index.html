@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bereket Kartbayev · Data science portfolio</title>
+<meta name="description" content="Data science projects by Bereket Kartbayev, Statistics and Data Science student at SDU University, Almaty.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317283a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='%23f6f8fa' text-anchor='middle'%3EBK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root {
+  --paper: #f6f8fa;
+  --ink: #17283a;
+  --muted: #4f6072;
+  --rule: #d5dde5;
+  --blue: #1f5f99;
+  --answer: #b45000;
+  --plot-bg: #ffffff;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121a22;
+    --ink: #e4ebf2;
+    --muted: #a3b2c1;
+    --rule: #2c3a48;
+    --blue: #7fb6e6;
+    --answer: #f0a060;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--serif);
+}
+a { color: var(--blue); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+.page { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+
+header.intro { padding: 4.5rem 0 3rem; max-width: 44rem; }
+.name {
+  font: 700 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--sans);
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+.lede { font-size: 1.25rem; line-height: 1.55; margin: 0 0 1.5rem; }
+.contacts { font: 400 1rem/1.6 var(--sans); display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+
+h2 {
+  font: 700 1.05rem/1.3 var(--sans);
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+
+section { margin-top: 3.5rem; }
+
+/* projects: question, answer, plot */
+.projects { list-style: none; margin: 0; padding: 0; }
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: 1.25rem 2.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.project:first-child { padding-top: 0.5rem; }
+.question {
+  font: 600 clamp(1.45rem, 2.6vw, 1.85rem)/1.2 var(--serif);
+  margin: 0 0 0.75rem;
+  max-width: 30ch;
+}
+.answer { color: var(--answer); font-size: 1.125rem; line-height: 1.5; margin: 0 0 0.9rem; max-width: 60ch; }
+.about-data, .method { margin: 0 0 0.5rem; color: var(--muted); max-width: 62ch; }
+.method { font: 400 0.95rem/1.5 var(--sans); }
+.links { font: 400 0.95rem/1.5 var(--sans); margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.plot { margin: 0; align-self: start; }
+.plot a { display: block; background: var(--plot-bg); border: 1px solid var(--rule); padding: 0.5rem; }
+.plot img { display: block; width: 100%; height: auto; }
+.plot figcaption { font: 400 0.9rem/1.45 var(--serif); color: var(--muted); margin-top: 0.5rem; }
+
+/* experience, skills, education */
+.columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem 4rem; }
+.role { font: 700 1.1rem/1.4 var(--sans); margin: 0; }
+.when { font: 400 1rem/1.5 var(--serif); color: var(--muted); margin: 0.15rem 0 0.75rem; }
+.columns ul { margin: 0; padding-left: 1.1rem; }
+.columns li { margin-bottom: 0.5rem; }
+dl.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.55rem 1.25rem; }
+dl.skills dt { font: 700 0.95rem/1.6 var(--sans); }
+dl.skills dd { margin: 0; }
+.note { color: var(--muted); font-size: 0.95rem; }
+
+footer { margin-top: 4rem; font: 400 0.9rem/1.5 var(--sans); color: var(--muted); }
+
+@media (max-width: 52rem) {
+  header.intro { padding-top: 3rem; }
+  .project, .columns { grid-template-columns: minmax(0, 1fr); }
+  .question { max-width: none; }
+  dl.skills { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  dl.skills dd { margin-bottom: 0.6rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="intro">
+  <h1 class="name">Bereket Kartbayev</h1>
+  <p class="lede">I am a third-year Statistics and Data Science student at SDU University in Almaty, Kazakhstan. I collect my own data from the Kazakhstani market, clean it, and use statistics and machine learning to answer one clear question at a time, including the times when the honest answer is “the model does not help”.</p>
+  <ul class="contacts">
+    <li><a href="mailto:kartbaevbereket@gmail.com">kartbaevbereket@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/bereket-kartbayev">LinkedIn</a></li>
+    <li><a href="https://github.com/Arab88">GitHub</a></li>
+  </ul>
+</header>
+
+<main>
+<section aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
+  <ol class="projects">
+
+    <li class="project">
+      <div>
+        <h3 class="question">Does a phone that claims more memory cost more?</h3>
+        <p class="answer">Hardly: across 4,095 Ozon.kz listings, claimed memory and storage explain under 2 % of the price. Adding the brand and refurbished status raises that to 69 %.</p>
+        <p class="about-data">Smartphone listings I scraped from Ozon.kz in April 2026. Half of them have no brand and cost about the same whatever they claim.</p>
+        <p class="method">Web scraping, median comparisons, regression on log price (statsmodels)</p>
+        <p class="links"><a href="https://github.com/Arab88/portfolio/tree/main/ozon-prices">Description and data</a><a href="https://github.com/Arab88/portfolio/blob/main/ozon-prices/phone_prices.ipynb">Notebook</a></p>
+      </div>
+      <figure class="plot">
+        <a href="ozon-prices/key_plot.png"><img src="ozon-prices/key_plot.png" width="1200" height="690" loading="lazy" alt="Median price by claimed storage for branded and no-brand phones: branded prices climb with storage, no-brand prices stay flat."></a>
+        <figcaption>Median price of new phones by claimed storage.</figcaption>
+      </figure>
+    </li>
+
+    <li class="project">
+      <div>
+        <h3 class="question">Does a bigger bill buy a better café?</h3>
+        <p class="answer">Only a little: in 2,303 cafés of Almaty, doubling the average bill goes with about +0.05 star once popularity and district are taken into account.</p>
+        <p class="about-data">Public 2GIS listings collected with the Selenium scraper in the project: rating, number of ratings, average bill, district, coordinates.</p>
+        <p class="method">Web scraping (Selenium), regression with robust standard errors, maps</p>
+        <p class="links"><a href="https://github.com/Arab88/portfolio/tree/main/cafes-2gis">Description and data</a><a href="https://github.com/Arab88/portfolio/blob/main/cafes-2gis/cafes_almaty.ipynb">Notebook</a></p>
+      </div>
+      <figure class="plot">
+        <a href="cafes-2gis/key_plot.png"><img src="cafes-2gis/key_plot.png" width="1200" height="630" loading="lazy" alt="Mean rating by price group with 95 % confidence intervals: ratings rise slightly with the bill."></a>
+        <figcaption>Mean rating by price group, with 95 % confidence intervals.</figcaption>
+      </figure>
+    </li>
+
+    <li class="project">
+      <div>
+        <h3 class="question">Who does an income model get wrong?</h3>
+        <p class="answer">A model that is 87 % accurate wrongly flags 11.2 % of lower-earning men as high earners, against 2.5 % of lower-earning women.</p>
+        <p class="about-data">US census data (UCI Adult): 48,842 people, predicting who earns more than 50,000 USD a year.</p>
+        <p class="method">Model comparison, threshold tuning, error rates by group with bootstrap intervals (scikit-learn)</p>
+        <p class="links"><a href="https://github.com/Arab88/portfolio/tree/main/census-income">Description</a><a href="https://github.com/Arab88/portfolio/blob/main/census-income/census_income.ipynb">Notebook</a></p>
+      </div>
+      <figure class="plot">
+        <a href="census-income/key_plot.png"><img src="census-income/key_plot.png" width="890" height="377" loading="lazy" alt="Error rates of the final model for men and women: similar share of high earners found, much higher false alarm rate for men."></a>
+        <figcaption>Error rates of the final model by sex.</figcaption>
+      </figure>
+    </li>
+
+    <li class="project">
+      <div>
+        <h3 class="question">Where should a bank draw the line on credit risk?</h3>
+        <p class="answer">Not at the usual 0.5: if a missed defaulter costs 5 times a refused good client, that cutoff costs a third more than the best one.</p>
+        <p class="about-data">30,000 credit card clients from Taiwan (UCI), with the outcome “defaulted next month”.</p>
+        <p class="method">Logistic regression, gradient boosting, cutoff chosen by the cost of mistakes</p>
+        <p class="links"><a href="https://github.com/Arab88/portfolio/tree/main/credit-default">Description and data</a><a href="https://github.com/Arab88/portfolio/blob/main/credit-default/credit_default.ipynb">Notebook</a></p>
+      </div>
+      <figure class="plot">
+        <a href="credit-default/key_plot.png"><img src="credit-default/key_plot.png" width="1275" height="690" loading="lazy" alt="Expected cost per 100 clients against the cutoff for three cost ratios; the cheapest cutoff lies well below 0.5."></a>
+        <figcaption>Expected cost per 100 clients against the cutoff.</figcaption>
+      </figure>
+    </li>
+
+    <li class="project">
+      <div>
+        <h3 class="question">Can weather predict how big a forest fire gets?</h3>
+        <p class="answer">No: on 517 fires the tested models did no better than always guessing the average. The 5 largest fires burned 38 % of the total area.</p>
+        <p class="about-data">Forest fires in a Portuguese park (UCI): weather, fire-danger indices and burned area.</p>
+        <p class="method">Cross-validation, linear regression, random forest, an honest negative result</p>
+        <p class="links"><a href="https://github.com/Arab88/portfolio/tree/main/forest-fires">Description and data</a><a href="https://github.com/Arab88/portfolio/blob/main/forest-fires/forest_fires.ipynb">Notebook</a></p>
+      </div>
+      <figure class="plot">
+        <a href="forest-fires/key_plot.png"><img src="forest-fires/key_plot.png" width="1200" height="660" loading="lazy" alt="Share of total burned area against share of fires: a few large fires account for most of the area."></a>
+        <figcaption>Share of the burned area by share of fires, largest first.</figcaption>
+      </figure>
+    </li>
+
+    <li class="project">
+      <div>
+        <h3 class="question">Can a list of skills tell what someone does?</h3>
+        <p class="answer">Often: skills alone pick the right one of 18 roles 48 % of the time, against 15 % by guessing. Seniority follows experience, not skills.</p>
+        <p class="about-data">1,279 public professional profiles I collected in November 2026. The data are not published, because job title and company together identify real people.</p>
+        <p class="method">Rule-based labels with tests, random forest, gradient boosting, skill co-occurrence</p>
+        <p class="links"><a href="https://github.com/Arab88/portfolio/tree/main/linkedout">Description and code</a></p>
+      </div>
+      <figure class="plot">
+        <a href="linkedout/key_plot.png"><img src="linkedout/key_plot.png" width="1275" height="987" loading="lazy" alt="Confusion matrix of the role classifier: strong diagonal for recruiters, frontend developers, designers and QA, weak for generic software engineers."></a>
+        <figcaption>Role classifier: share of each true role predicted as each role.</figcaption>
+      </figure>
+    </li>
+
+  </ol>
+</section>
+
+<section class="columns" aria-label="Experience, skills and education">
+  <div>
+    <h2>Experience</h2>
+    <p class="role">Intern, Alash Electronics</p>
+    <p class="when">Self-service laundromat platform, August 2026 to present</p>
+    <ul>
+      <li>Built a web platform (TypeScript, NestJS, Next.js, PostgreSQL) where a customer pays with a Kaspi QR code and the payment starts a washing machine, with an admin panel, user roles, partner accounts and revenue analytics.</li>
+      <li>Wrote ESP32 firmware that replaces the washing machine’s Wi-Fi module: worked out the machine’s undocumented serial protocol from captured traffic, so the board works without the manufacturer’s cloud.</li>
+      <li>Built an Android app (Kotlin) for owners and staff.</li>
+    </ul>
+    <p class="note">The code is private; I am happy to describe the architecture.</p>
+
+    <h2 style="margin-top:2.5rem">Education</h2>
+    <p class="role">SDU University, Almaty</p>
+    <p class="when">BSc in Statistics and Data Science, School of Information Technologies and Applied Mathematics, 2024 to 2028</p>
+  </div>
+  <div>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Python</dt><dd>pandas, NumPy, matplotlib, seaborn, Jupyter</dd>
+      <dt>Statistics</dt><dd>linear and logistic regression, confidence intervals, bootstrap (statsmodels, SciPy)</dd>
+      <dt>Machine learning</dt><dd>model comparison, cross-validation, threshold tuning, fairness checks (scikit-learn)</dd>
+      <dt>Data collection</dt><dd>web scraping with Selenium and requests, data cleaning, SQL (PostgreSQL)</dd>
+      <dt>Software</dt><dd>TypeScript (NestJS, Next.js), Kotlin, C++ for ESP32, Docker, Git, Linux</dd>
+      <dt>Languages</dt><dd>Kazakh, Russian, English</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Every notebook runs from top to bottom; how to run them is in the <a href="https://github.com/Arab88/portfolio">repository README</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
