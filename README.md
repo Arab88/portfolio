@@ -22,7 +22,7 @@ result, what I learned), a notebook that runs from top to bottom, and the data o
 that collects it. The profile project shares code and results only: its data identify real
 people.
 
-The same page as a website: [arab88.github.io/portfolio](https://arab88.github.io/portfolio/).
+The same page as a website: [arab88.github.io/portfolio](https://arab88.github.io/portfolio/). My main site, with hardware projects too: [arab88.vercel.app](https://arab88.vercel.app).
 
 ## Skills
 
@@ -30,21 +30,20 @@ The same page as a website: [arab88.github.io/portfolio](https://arab88.github.i
 - **Statistics:** linear and logistic regression, confidence intervals, bootstrap (statsmodels, SciPy)
 - **Machine learning:** model comparison, cross-validation, threshold tuning, fairness checks (scikit-learn)
 - **Data collection:** web scraping with Selenium and requests, data cleaning
-- **Software:** TypeScript (NestJS, Next.js), PostgreSQL, C++ for ESP32, Kotlin, Docker, Git
+- **Software:** C++ for ESP32, FastAPI, React, Docker, Git, Linux
 
 ## Experience
 
-**Intern, Alash Electronics** · self-service laundromat platform (August 2026 to present)
+**Intern, Alashed** · IoT payment system for self-service laundromats (August 2026 to present)
 
-During the internship I built the whole system on my own:
+I take part in building a system where a customer pays by QR code and the payment starts a
+washing machine through an ESP32 board:
 
-- a web platform (TypeScript, NestJS, Next.js, PostgreSQL) where a customer pays with a Kaspi
-  QR code and the payment starts a washing machine, with an admin panel, user roles, partner
-  accounts and revenue analytics;
-- firmware for an ESP32 microcontroller that replaces the washing machine's Wi-Fi module: I
-  worked out the machine's undocumented serial protocol from captured traffic, so the board
-  works without the manufacturer's cloud;
-- an Android app (Kotlin) for owners and staff.
+- captured and studied the machine's serial traffic to understand its undocumented protocol;
+- tested the firmware and the whole payment flow on real boards and machines;
+- deployed the services to a Linux server with Docker;
+- the web platform and the mobile app were built with AI coding tools; I set the requirements,
+  checked and tested the result.
 
 The code is private; I am happy to describe the architecture.
 
